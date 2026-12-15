@@ -1,3 +1,15 @@
+# MS microcontroller — TinyML MS lesion screening (research software)
+
+**Maturity level 5** evidence (public MRI, reproducible metrics): see [`MATURITY5.md`](MATURITY5.md) and `evidence/maturity5/results.json`.
+
+**Validated claim (only):** offline TinyML FLAIR **patch lesion-presence** screening on ISBI 2015 (held-out subjects) + external MSLesSeg sample, with MCU **size/MAC budgets** and host ONNX latency. Reproduce with `./scripts/run_maturity5.sh` after `./scripts/download_public_ms_data.sh`.
+
+**Explicitly dropped / not claimed:** intracranial implants, closed-loop therapy, aDBS, automated drug delivery, clinical deployment, or medical-device performance. The Persian SRS/SDP below is retained as **historical product vision** and is **not** maturity level 5 evidence.
+
+**Author contact for papers:** Mohammad Parsa Sohrabi (محمد پارسا سهرابی) · oil.ms.sohrabi@gmail.com
+
+---
+
 # سند نیازمندی‌های نرم‌افزاری (SRS) و فرآیند توسعه نرم‌افزار (SDP)
 ## سیستم نوروپلتفرم هوشمند برای کنترل و درمان MS
 

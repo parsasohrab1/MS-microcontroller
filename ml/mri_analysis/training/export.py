@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from typing import Any
 
 import numpy as np
 import torch
@@ -25,7 +26,7 @@ def export_onnx(checkpoint: str, out_path: str, verify: bool = True) -> dict:
     wrapped = _ProbModel(model).eval()
     p = ck["patch_size"]
     dummy = torch.randn(1, 1, *p)
-    kwargs = dict(
+    kwargs: dict[str, Any] = dict(
         input_names=["image"],
         output_names=["prob"],
         opset_version=17,

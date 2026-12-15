@@ -36,10 +36,10 @@ def load_volume(path: str) -> Volume:
         except ImportError as e:  # pragma: no cover
             raise ImportError("nibabel is required to read NIfTI files") from e
         img = nib.load(path)
-        data = np.asarray(img.dataobj, dtype=np.float32)
-        zooms = [float(z) for z in img.header.get_zooms()[:3]]
+        data = np.asarray(img.dataobj, dtype=np.float32)  # type: ignore[attr-defined]
+        zooms = [float(z) for z in img.header.get_zooms()[:3]]  # type: ignore[attr-defined]
         spacing = (zooms[0], zooms[1], zooms[2])
-        return Volume(data, spacing, np.asarray(img.affine), path)
+        return Volume(data, spacing, np.asarray(img.affine), path)  # type: ignore[attr-defined]
     if lower.endswith(".npy"):
         data = np.load(path).astype(np.float32)
         return Volume(data, path=path)
