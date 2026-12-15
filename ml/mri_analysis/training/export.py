@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from typing import Any
 
 import numpy as np
 import torch
@@ -25,7 +26,7 @@ def export_onnx(checkpoint: str, out_path: str, verify: bool = True) -> dict:
     wrapped = _ProbModel(model).eval()
     p = ck["patch_size"]
     dummy = torch.randn(1, 1, *p)
-    kwargs = dict(
+    kwargs: dict[str, Any] = dict(
         input_names=["image"],
         output_names=["prob"],
         opset_version=17,
@@ -35,13 +36,9 @@ def export_onnx(checkpoint: str, out_path: str, verify: bool = True) -> dict:
         },
     )
     try:
-        torch.onnx.export(
-            wrapped, dummy, out_path, dynamo=False, **kwargs
-        )  # type: ignore[arg-type]
+        torch.onnx.export(wrapped, dummy, out_path, dynamo=False, **kwargs)
     except TypeError:  # older torch without the dynamo kwarg
-        torch.onnx.export(
-            wrapped, dummy, out_path, **kwargs
-        )  # type: ignore[arg-type]
+        torch.onnx.export(wrapped, dummy, out_path, **kwargs)
     info = {"path": out_path, "threshold": ck.get("threshold", 0.5), "patch_size": p}
     with open(out_path + ".json", "w") as f:
         json.dump({"patch_size": p, "threshold": info["threshold"]}, f)
