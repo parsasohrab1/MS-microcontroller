@@ -117,18 +117,14 @@ def run_maturity5(
 
     val_summaries = {
         "tinycnn": summarize(val_batch.y, tinycnn_val, tr.threshold, seed=seed),
-        "logistic_intensity": summarize(
-            val_batch.y, log_val.probs, 0.5, seed=seed + 3
-        ),
+        "logistic_intensity": summarize(val_batch.y, log_val.probs, 0.5, seed=seed + 3),
         "flair_hyperintensity_frac": summarize(
             val_batch.y, thr_val.probs, thr_val.threshold, seed=seed + 4
         ),
     }
     ext_summaries = {
         "tinycnn": summarize(ext_batch.y, tinycnn_ext, tr.threshold, seed=seed + 5),
-        "logistic_intensity": summarize(
-            ext_batch.y, log_ext.probs, 0.5, seed=seed + 6
-        ),
+        "logistic_intensity": summarize(ext_batch.y, log_ext.probs, 0.5, seed=seed + 6),
         "flair_hyperintensity_frac": summarize(
             ext_batch.y, thr_ext.probs, thr_ext.threshold, seed=seed + 7
         ),
@@ -155,9 +151,7 @@ def run_maturity5(
             "p": thr_val.probs,
         },
     }
-    bar_rows = [
-        {"model": k, **v} for k, v in val_summaries.items()
-    ]
+    bar_rows = [{"model": k, **v} for k, v in val_summaries.items()]
     fig_paths = save_figures(
         fig_dir,
         curves,
@@ -254,7 +248,8 @@ def run_maturity5(
         "limits": [
             "ISBI public training release has only 5 subjects; variance is high.",
             "Patch task is lesion-presence screening, not full 3D lesion segmentation.",
-            "External MSLesSeg subset is a subject sample for runtime; full cohort metrics may differ.",
+            "External MSLesSeg subset is a subject sample for runtime; "
+            "full cohort metrics may differ.",
             "Host ONNXRuntime latency is not MCU timing.",
             "Not a medical device; no implant or closed-loop claims.",
         ],
@@ -300,14 +295,19 @@ def main(argv=None) -> int:
         patch=a.patch,
         epochs=a.epochs,
     )
-    print(json.dumps({
-        "out_dir": a.out_dir,
-        "heldout_tinycnn_auroc": res["heldout_isbi"]["tinycnn"]["auroc"],
-        "external_tinycnn_auroc": res["external_mslesseg"]["tinycnn"]["auroc"],
-        "n_params": res["model"]["n_params"],
-        "onnx_kb": res["latency"]["mcu_budget"]["onnx_kb"],
-        "latency_ms_p50": res["latency"]["host_onnx"]["latency_ms_p50"],
-    }, indent=2))
+    print(
+        json.dumps(
+            {
+                "out_dir": a.out_dir,
+                "heldout_tinycnn_auroc": res["heldout_isbi"]["tinycnn"]["auroc"],
+                "external_tinycnn_auroc": res["external_mslesseg"]["tinycnn"]["auroc"],
+                "n_params": res["model"]["n_params"],
+                "onnx_kb": res["latency"]["mcu_budget"]["onnx_kb"],
+                "latency_ms_p50": res["latency"]["host_onnx"]["latency_ms_p50"],
+            },
+            indent=2,
+        )
+    )
     return 0
 
 

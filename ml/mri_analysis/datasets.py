@@ -156,7 +156,9 @@ def discover_mslesseg(root: str, splits=("train", "test")) -> List[Case]:
     for split in splits:
         # train: nested timepoints; test: single timepoint per patient
         masks = sorted(
-            glob.glob(os.path.join(base, split, "P*", "**", "*_MASK.nii*"), recursive=True)
+            glob.glob(
+                os.path.join(base, split, "P*", "**", "*_MASK.nii*"), recursive=True
+            )
         ) + sorted(glob.glob(os.path.join(base, split, "P*", "*_MASK.nii*")))
         # de-duplicate while preserving order
         seen = set()
@@ -174,8 +176,10 @@ def discover_mslesseg(root: str, splits=("train", "test")) -> List[Case]:
             rel = os.path.relpath(mask, os.path.join(base, split))
             parts = rel.split(os.sep)
             patient = parts[0]
-            stem = os.path.basename(mask).replace("_MASK.nii.gz", "").replace(
-                "_MASK.nii", ""
+            stem = (
+                os.path.basename(mask)
+                .replace("_MASK.nii.gz", "")
+                .replace("_MASK.nii", "")
             )
             cases.append(
                 {

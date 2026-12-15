@@ -8,7 +8,9 @@ from typing import Dict
 import numpy as np
 
 
-def benchmark_onnx(path: str, patch: int = 32, n_warmup: int = 20, n_run: int = 200) -> Dict:
+def benchmark_onnx(
+    path: str, patch: int = 32, n_warmup: int = 20, n_run: int = 200
+) -> Dict:
     import onnxruntime as ort
 
     sess = ort.InferenceSession(path, providers=["CPUExecutionProvider"])
@@ -49,7 +51,9 @@ def mcu_budget(n_params: int, onnx_bytes: int, patch: int = 32) -> Dict:
     ram_budget_kb = 64
     model_kb = onnx_bytes / 1024.0
     # activation workspace rough upper bound: a few feature maps
-    act_kb = (8 * h * w + 16 * (h // 2) * (w // 2) + 16 * (h // 4) * (w // 4)) * 4 / 1024.0
+    act_kb = (
+        (8 * h * w + 16 * (h // 2) * (w // 2) + 16 * (h // 4) * (w // 4)) * 4 / 1024.0
+    )
     return {
         "target_class": "Cortex-M4 class (e.g. nRF52840) — estimated, not timed on MCU",
         "n_params": n_params,

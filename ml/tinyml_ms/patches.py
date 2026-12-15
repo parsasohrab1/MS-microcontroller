@@ -38,7 +38,11 @@ def _choose_axial_axis(mask: np.ndarray) -> int:
         # sum over the other two axes -> 1D lesion count per slice
         axes = tuple(i for i in range(3) if i != ax)
         profile = mask.sum(axis=axes)
-        score = float(np.partition(profile, -min(10, profile.size))[-min(10, profile.size) :].mean())
+        score = float(
+            np.partition(profile, -min(10, profile.size))[
+                -min(10, profile.size) :
+            ].mean()
+        )
         if score > best_score:
             best_score, best_ax = score, ax
     return best_ax
@@ -195,9 +199,7 @@ def extract_dataset(
                 raise
             skipped.append(f"{c['id']}: {e}")
     if not batches:
-        raise ValueError(
-            "no patches extracted; examples: " + "; ".join(skipped[:5])
-        )
+        raise ValueError("no patches extracted; examples: " + "; ".join(skipped[:5]))
     return PatchBatch(
         x=np.concatenate([b.x for b in batches]),
         y=np.concatenate([b.y for b in batches]),

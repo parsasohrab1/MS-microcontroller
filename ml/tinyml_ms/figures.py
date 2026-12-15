@@ -5,11 +5,12 @@ from __future__ import annotations
 import os
 from typing import Dict, List
 
+import numpy as np
+
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import numpy as np
+import matplotlib.pyplot as plt  # noqa: E402
 
 
 def _roc(y: np.ndarray, p: np.ndarray):

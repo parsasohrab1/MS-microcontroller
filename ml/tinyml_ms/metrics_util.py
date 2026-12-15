@@ -25,7 +25,6 @@ def average_precision(y: np.ndarray, p: np.ndarray) -> float:
     tp = np.cumsum(y_s)
     fp = np.cumsum(1 - y_s)
     precision = tp / np.maximum(tp + fp, 1)
-    recall = tp / max(int(y.sum()), 1)
     # AP ≈ sum of precision at positive points (finite sample)
     return float(np.sum(precision * y_s) / max(int(y.sum()), 1))
 

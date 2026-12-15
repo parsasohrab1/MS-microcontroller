@@ -64,7 +64,6 @@ def train_tinycnn(
     xt = torch.from_numpy(x_train)
     yt = torch.from_numpy(y_train.astype(np.float32))
     xv = torch.from_numpy(x_val)
-    yv = torch.from_numpy(y_val.astype(np.float32))
     history = {"train_loss": [], "val_auroc": [], "val_acc": []}
     best_state = None
     best_auroc = -1.0
@@ -95,7 +94,9 @@ def train_tinycnn(
         if auroc >= best_auroc:
             best_auroc = auroc
             best_thr = thr
-            best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+            best_state = {
+                k: v.detach().cpu().clone() for k, v in model.state_dict().items()
+            }
 
     assert best_state is not None
     model.load_state_dict(best_state)
@@ -107,7 +108,9 @@ def train_tinycnn(
     )
 
 
-def predict_proba(model: TinyLesionCNN, x: np.ndarray, device: str = "cpu") -> np.ndarray:
+def predict_proba(
+    model: TinyLesionCNN, x: np.ndarray, device: str = "cpu"
+) -> np.ndarray:
     model.eval()
     with torch.no_grad():
         logits = model(torch.from_numpy(x).to(device)).cpu().numpy()
@@ -128,7 +131,11 @@ def export_onnx(model: TinyLesionCNN, path: str, patch: int = 32) -> Dict[str, o
     )
     import os
 
-    return {"path": path, "bytes": os.path.getsize(path), "n_params": count_params(model)}
+    return {
+        "path": path,
+        "bytes": os.path.getsize(path),
+        "n_params": count_params(model),
+    }
 
 
 def _auroc(y: np.ndarray, p: np.ndarray) -> float:
