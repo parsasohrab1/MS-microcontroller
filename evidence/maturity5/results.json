@@ -1,0 +1,298 @@
+{
+  "maturity_level": 5,
+  "product": "ms-microcontroller",
+  "title_scope": "TinyML FLAIR patch lesion-presence screening on public MS MRI with MCU size/latency budgets",
+  "claims_excluded": [
+    "implant / intracranial device",
+    "closed-loop therapy / aDBS / automated drug delivery",
+    "clinical deployment or diagnostic use",
+    "on-device MCU wall-clock timing (host proxy only)"
+  ],
+  "created_utc": "2026-12-15T07:08:00Z",
+  "seed": 0,
+  "patch_size": 32,
+  "split": {
+    "scheme": "subject-level holdout on ISBI-2015 training release",
+    "train_subjects": [
+      "training04",
+      "training01",
+      "training02"
+    ],
+    "val_subjects": [
+      "training03",
+      "training05"
+    ],
+    "n_train_patches": 480,
+    "n_val_patches": 360,
+    "n_external_patches": 1000
+  },
+  "model": {
+    "name": "TinyLesionCNN",
+    "n_params": 3625,
+    "threshold": 0.65,
+    "epochs": 30,
+    "history_tail": {
+      "val_auroc_last": 0.9594135802469136,
+      "val_auroc_best": 0.9612654320987655
+    },
+    "onnx": {
+      "path": "/workspace/evidence/maturity5/tinycnn_lesion_patch.onnx",
+      "bytes": 15797,
+      "n_params": 3625
+    }
+  },
+  "heldout_isbi": {
+    "tinycnn": {
+      "n": 360,
+      "prevalence": 0.5,
+      "auroc": 0.9612654320987655,
+      "auroc_ci95": [
+        0.9415095276879892,
+        0.9785392072025495
+      ],
+      "average_precision": 0.9611007806112034,
+      "average_precision_ci95": [
+        0.935678498547485,
+        0.9784166719730459
+      ],
+      "threshold": 0.65,
+      "tp": 156,
+      "tn": 167,
+      "fp": 13,
+      "fn": 24,
+      "accuracy": 0.8972222222222223,
+      "sensitivity": 0.8666666666666667,
+      "specificity": 0.9277777777777778,
+      "precision": 0.9230769230769231,
+      "f1": 0.8939828080229226
+    },
+    "logistic_intensity": {
+      "n": 360,
+      "prevalence": 0.5,
+      "auroc": 0.9125617283950618,
+      "auroc_ci95": [
+        0.8817121879133597,
+        0.9387880337084973
+      ],
+      "average_precision": 0.9034004102612724,
+      "average_precision_ci95": [
+        0.8596696615907076,
+        0.9408601828817065
+      ],
+      "threshold": 0.5,
+      "tp": 159,
+      "tn": 143,
+      "fp": 37,
+      "fn": 21,
+      "accuracy": 0.8388888888888889,
+      "sensitivity": 0.8833333333333333,
+      "specificity": 0.7944444444444444,
+      "precision": 0.8112244897959183,
+      "f1": 0.8457446808510639
+    },
+    "flair_hyperintensity_frac": {
+      "n": 360,
+      "prevalence": 0.5,
+      "auroc": 0.49310185185185185,
+      "auroc_ci95": [
+        0.42993493288450857,
+        0.5552263655029057
+      ],
+      "average_precision": 0.44746768418152466,
+      "average_precision_ci95": [
+        0.3956571901084956,
+        0.5043728226498798
+      ],
+      "threshold": 0.15,
+      "tp": 29,
+      "tn": 110,
+      "fp": 70,
+      "fn": 151,
+      "accuracy": 0.3861111111111111,
+      "sensitivity": 0.16111111111111112,
+      "specificity": 0.6111111111111112,
+      "precision": 0.29292929292929293,
+      "f1": 0.20788530465949823
+    }
+  },
+  "external_mslesseg": {
+    "tinycnn": {
+      "n": 1000,
+      "prevalence": 0.5,
+      "auroc": 0.945032,
+      "auroc_ci95": [
+        0.9321136859961542,
+        0.9576683525859742
+      ],
+      "average_precision": 0.9488172492649024,
+      "average_precision_ci95": [
+        0.9334834812262787,
+        0.9614627408568528
+      ],
+      "threshold": 0.65,
+      "tp": 475,
+      "tn": 355,
+      "fp": 145,
+      "fn": 25,
+      "accuracy": 0.83,
+      "sensitivity": 0.95,
+      "specificity": 0.71,
+      "precision": 0.7661290322580645,
+      "f1": 0.8482142857142857
+    },
+    "logistic_intensity": {
+      "n": 1000,
+      "prevalence": 0.5,
+      "auroc": 0.880688,
+      "auroc_ci95": [
+        0.8603314681954155,
+        0.9016580246621543
+      ],
+      "average_precision": 0.901139523615336,
+      "average_precision_ci95": [
+        0.8789253496360062,
+        0.9187609196670815
+      ],
+      "threshold": 0.5,
+      "tp": 423,
+      "tn": 371,
+      "fp": 129,
+      "fn": 77,
+      "accuracy": 0.794,
+      "sensitivity": 0.846,
+      "specificity": 0.742,
+      "precision": 0.7663043478260869,
+      "f1": 0.8041825095057032
+    },
+    "flair_hyperintensity_frac": {
+      "n": 1000,
+      "prevalence": 0.5,
+      "auroc": 0.50233,
+      "auroc_ci95": [
+        0.4662803627769242,
+        0.538534559548575
+      ],
+      "average_precision": 0.45321393885651445,
+      "average_precision_ci95": [
+        0.4195469147918515,
+        0.4904330381940852
+      ],
+      "threshold": 0.15,
+      "tp": 140,
+      "tn": 284,
+      "fp": 216,
+      "fn": 360,
+      "accuracy": 0.424,
+      "sensitivity": 0.28,
+      "specificity": 0.568,
+      "precision": 0.39325842696629215,
+      "f1": 0.32710280373831774
+    }
+  },
+  "latency": {
+    "host_onnx": {
+      "host": "cpu",
+      "provider": "CPUExecutionProvider",
+      "n_runs": 200,
+      "latency_ms_mean": 0.034182490007879096,
+      "latency_ms_p50": 0.033855500078061596,
+      "latency_ms_p95": 0.03590610006085626,
+      "latency_ms_std": 0.002301255419847568
+    },
+    "mcu_budget": {
+      "target_class": "Cortex-M4 class (e.g. nRF52840) \u2014 estimated, not timed on MCU",
+      "n_params": 3625,
+      "approx_macs_per_patch": 516112,
+      "onnx_kb": 15.4267578125,
+      "activation_workspace_kb_est": 52.0,
+      "flash_budget_kb": 256,
+      "ram_budget_kb": 64,
+      "fits_flash_budget": true,
+      "fits_ram_budget_est": true,
+      "notes": "Latency on MCU not measured here; host ONNXRuntime CPU latency is a proxy only. Claims limited to size/MAC budgets + host timings."
+    }
+  },
+  "figures": [
+    "fig1_roc.png",
+    "fig2_auroc_bars.png",
+    "fig3_latency_size.png",
+    "fig4_train_history.png"
+  ],
+  "provenance": {
+    "isbi2015": {
+      "url": "https://iacl.ece.jhu.edu/~aaron/data/training_final_v4.zip",
+      "challenge": "ISBI 2015 Longitudinal MS Lesion Segmentation",
+      "citation_doi": "10.1016/j.neuroimage.2016.12.064",
+      "licence": "Research/education use per challenge license.txt",
+      "local_zip": "/workspace/data/isbi2015/training_final_v4.zip",
+      "sha256": "f5db0c71d0dd90a19b156f8ab7eb6081dc51571c78c06646a7200bbb2b090be6",
+      "expected_sha256": "f5db0c71d0dd90a19b156f8ab7eb6081dc51571c78c06646a7200bbb2b090be6",
+      "download_utc": "2026-12-15T06:49:46Z",
+      "n_cases": 21,
+      "n_subjects": 5,
+      "qc": {
+        "n_cases": 21,
+        "n_subjects": 5,
+        "sites": [
+          "isbi2015"
+        ],
+        "median_lesion_voxels": 7756.0,
+        "problems": []
+      }
+    },
+    "mslesseg": {
+      "url": "https://ndownloader.figshare.com/files/52771814",
+      "doi": "10.6084/m9.figshare.27919209",
+      "citation_doi": "10.1038/s41597-025-05250-y",
+      "licence": "CC-BY-4.0",
+      "local_zip": "/workspace/data/mslesseg/MSLesSeg_Dataset.zip",
+      "sha256": "7a32c86090c1663e11f8c65642de36c77653c3cfce6284162740bbe092fb4db5",
+      "download_utc": "2026-12-15T06:51:24Z",
+      "n_cases_full": 115,
+      "n_subjects_full": 75,
+      "n_subjects_used_external": 25,
+      "subjects_used": [
+        "P53",
+        "P60",
+        "P8",
+        "P34",
+        "P38",
+        "P13",
+        "P1",
+        "P72",
+        "P27",
+        "P45",
+        "P24",
+        "P11",
+        "P71",
+        "P42",
+        "P19",
+        "P75",
+        "P67",
+        "P4",
+        "P22",
+        "P36",
+        "P69",
+        "P48",
+        "P49",
+        "P44",
+        "P62"
+      ],
+      "qc_counts": {
+        "n_cases": 115,
+        "n_subjects": 75,
+        "sites": [
+          "mslesseg_test",
+          "mslesseg_train"
+        ]
+      }
+    }
+  },
+  "limits": [
+    "ISBI public training release has only 5 subjects; variance is high.",
+    "Patch task is lesion-presence screening, not full 3D lesion segmentation.",
+    "External MSLesSeg subset is a subject sample for runtime; full cohort metrics may differ.",
+    "Host ONNXRuntime latency is not MCU timing.",
+    "Not a medical device; no implant or closed-loop claims."
+  ]
+}

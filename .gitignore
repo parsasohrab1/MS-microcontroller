@@ -75,10 +75,18 @@ rabbitmq_data/
 *.h5
 *.pkl
 *.joblib
-*.onnx
 *.tflite
 models/checkpoints/
 models/weights/
+
+# Local public datasets (download via scripts/download_public_ms_data.sh)
+/data/
+# Keep TinyML evidence JSON/figures/onnx; ignore local weights & machine manifests
+/evidence/maturity5/*.pt
+/evidence/maturity5/provenance/
+/evidence/maturity5/*_manifest.csv
+/evidence/maturity5/isbi_manifest.csv
+/evidence/maturity5/mslesseg_manifest.csv
 
 # Jupyter Notebooks
 .ipynb_checkpoints/

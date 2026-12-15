@@ -139,6 +139,56 @@ def discover_msseg2016(root: str, splits=("Training", "Testing")) -> List[Case]:
     return _need(cases, root, "MSSEG-2016")
 
 
+def discover_mslesseg(root: str, splits=("train", "test")) -> List[Case]:
+    """MSLesSeg (Figshare CC-BY-4.0; Guarnera et al., Scientific Data 2025).
+
+    Layout:
+      <root>/train/P9/T3/P9_T3_FLAIR.nii.gz + P9_T3_MASK.nii.gz
+      <root>/test/P54/P54_FLAIR.nii.gz + P54_MASK.nii.gz
+    Accepts ``root`` pointing at the unzipped ``MSLesSeg Dataset`` folder or its parent.
+    """
+    base = root
+    if not os.path.isdir(os.path.join(base, "train")) and os.path.isdir(
+        os.path.join(base, "MSLesSeg Dataset")
+    ):
+        base = os.path.join(base, "MSLesSeg Dataset")
+    cases: List[Case] = []
+    for split in splits:
+        # train: nested timepoints; test: single timepoint per patient
+        masks = sorted(
+            glob.glob(os.path.join(base, split, "P*", "**", "*_MASK.nii*"), recursive=True)
+        ) + sorted(glob.glob(os.path.join(base, split, "P*", "*_MASK.nii*")))
+        # de-duplicate while preserving order
+        seen = set()
+        uniq_masks = []
+        for m in masks:
+            if m not in seen:
+                seen.add(m)
+                uniq_masks.append(m)
+        for mask in uniq_masks:
+            flair = mask.replace("_MASK.nii.gz", "_FLAIR.nii.gz").replace(
+                "_MASK.nii", "_FLAIR.nii"
+            )
+            if not os.path.exists(flair):
+                continue
+            rel = os.path.relpath(mask, os.path.join(base, split))
+            parts = rel.split(os.sep)
+            patient = parts[0]
+            stem = os.path.basename(mask).replace("_MASK.nii.gz", "").replace(
+                "_MASK.nii", ""
+            )
+            cases.append(
+                {
+                    "id": f"mslesseg_{split}_{stem}",
+                    "image": flair,
+                    "mask": mask,
+                    "subject": patient,
+                    "site": f"mslesseg_{split}",
+                }
+            )
+    return _need(cases, root, "MSLesSeg")
+
+
 def discover_pattern(
     root: str,
     image_glob: str,
@@ -226,12 +276,20 @@ def main(argv=None) -> int:
     a1.add_argument("--rater", default="1", choices=["1", "2", "union", "intersection"])
     a2 = sub.add_parser("msseg2016")
     a2.add_argument("root")
+    a2b = sub.add_parser("mslesseg")
+    a2b.add_argument("root")
+    a2b.add_argument(
+        "--splits",
+        nargs="+",
+        default=["train", "test"],
+        help="MSLesSeg splits to include (default: train test)",
+    )
     a3 = sub.add_parser("pattern")
     a3.add_argument("root")
     a3.add_argument("--image-glob", required=True)
     a3.add_argument("--mask-glob", required=True)
     a3.add_argument("--subject-regex")
-    for p in (a1, a2, a3):
+    for p in (a1, a2, a2b, a3):
         p.add_argument("--out", required=True, help="manifest CSV to write")
         p.add_argument("--verify", action="store_true")
     a = ap.parse_args(argv)
@@ -239,6 +297,8 @@ def main(argv=None) -> int:
         cases = discover_isbi2015(a.root, a.rater)
     elif a.cmd == "msseg2016":
         cases = discover_msseg2016(a.root)
+    elif a.cmd == "mslesseg":
+        cases = discover_mslesseg(a.root, tuple(a.splits))
     else:
         cases = discover_pattern(a.root, a.image_glob, a.mask_glob, a.subject_regex)
     write_manifest(cases, a.out)
