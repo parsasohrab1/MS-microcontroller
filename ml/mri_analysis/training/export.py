@@ -35,9 +35,9 @@ def export_onnx(checkpoint: str, out_path: str, verify: bool = True) -> dict:
         },
     )
     try:
-        torch.onnx.export(wrapped, dummy, out_path, dynamo=False, **kwargs)
+        torch.onnx.export(wrapped, dummy, out_path, dynamo=False, **kwargs)  # type: ignore[arg-type]
     except TypeError:  # older torch without the dynamo kwarg
-        torch.onnx.export(wrapped, dummy, out_path, **kwargs)
+        torch.onnx.export(wrapped, dummy, out_path, **kwargs)  # type: ignore[arg-type]
     info = {"path": out_path, "threshold": ck.get("threshold", 0.5), "patch_size": p}
     with open(out_path + ".json", "w") as f:
         json.dump({"patch_size": p, "threshold": info["threshold"]}, f)
